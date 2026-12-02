@@ -60,6 +60,8 @@
   h2 { font-size: 28px; margin: 0 0 8px; }
   .sub { color: var(--muted); margin: 0 0 28px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+  @media (max-width: 420px) { .grid.two { grid-template-columns: 1fr; } }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
     display: flex; flex-direction: column; }
   .card .body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
@@ -152,7 +154,7 @@
   <div class="wrap">
     <h2>Released mobile games</h2>
     <p class="sub">Developed at Milgame Studio in partnership with publisher Matchingham, and released under different publisher accounts. I have worked on them as part of the live team since 2025.</p>
-    <div class="grid">
+    <div class="grid two">
 
       <article class="card">
         <a class="shots" href="https://play.google.com/store/apps/details?id=com.horse.archery.attack" target="_blank" rel="noopener" aria-label="Archer Knight: The Savior on Google Play">
