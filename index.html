@@ -70,6 +70,14 @@
   .role { font-size: 14px; color: var(--accent); margin-bottom: 10px; font-weight: 600; }
   .card ul { margin: 0 0 14px; padding-left: 18px; font-size: 15px; }
   .card li { margin-bottom: 4px; }
+  .more { margin: -6px 0 14px; font-size: 15px; }
+  .more summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 600; list-style: none;
+    display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: "▾"; content: "▾" / ""; transition: transform .2s; }
+  .more[open] summary::after { transform: rotate(180deg); }
+  .more[open] summary { margin-bottom: 8px; }
+  .more ul { margin-bottom: 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
   .tag { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #1f2630; color: #c3cad5; border: 1px solid var(--line); }
   .card .links { margin-top: 12px; font-size: 14px; font-weight: 600; }
@@ -173,9 +181,11 @@
           <li>Built the full menu scene and UI architecture: reusable components, UI animations and UI VFX.</li>
           <li>World map with quest progression, equipment and upgrades, save/load, IAP store and a Ranking Pass (season pass).</li>
           <li>Map-based quest authoring tool so level designers tune unlock timing, level counts and required stats without code.</li>
+        </ul>
+        <details class="more"><summary>More details</summary><ul>
           <li>Ran soft launch with Worldwide and US cohorts; used the data to rework level order, UI unlock pacing and onboarding.</li>
           <li>Live events driven entirely by Firebase Remote Config.</li>
-        </ul>
+        </ul></details>
         <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">uGUI</span><span class="tag">DOTween</span><span class="tag">Shader Graph</span><span class="tag">ScriptableObjects</span><span class="tag">Remote Config</span><span class="tag">Unity IAP</span></div>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.horse.archery.attack" target="_blank" rel="noopener">Google Play →</a></div>
       </div></article>
@@ -265,8 +275,10 @@
             <li>Led development: technical decisions per scenario and schedule management.</li>
             <li>A real fire extinguisher as the controller: trigger state and squeeze intensity streamed over Bluetooth Low Energy, with a mounted Quest controller for nozzle direction.</li>
             <li>Fire simulation by fire class and environment, procedural safety rules, fire spread and smoke-based health loss.</li>
-            <li>5+ fire-extinguishing and occupational health &amp; safety scenarios.</li>
           </ul>
+          <details class="more"><summary>More details</summary><ul>
+            <li>5+ fire-extinguishing and occupational health &amp; safety scenarios.</li>
+          </ul></details>
           <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">BLE</span><span class="tag">Meta Quest</span><span class="tag">Hardware integration</span></div>
         </div>
       </article>
