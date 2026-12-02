@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oğuzhan Saltik · Unity Developer · Mobile Games · VR/XR</title>
-<meta name="description" content="Software engineer with 5 years' experience in Unity mobile games (100M+ combined downloads), VR/XR training simulations and web development.">
+<meta name="description" content="Unity developer making mobile games (100M+ combined downloads) and VR training simulations for Meta Quest and SteamVR.">
 <meta property="og:title" content="Oğuzhan Saltik · Unity Developer · Mobile Games · VR/XR">
 <meta property="og:description" content="Unity mobile games with 100M+ combined downloads, VR/XR training simulations on Meta Quest and SteamVR, and full-stack web.">
 <meta property="og:type" content="website">
@@ -95,7 +95,8 @@
   .game h3 { font-size: 26px; line-height: 1.1; }
   .genre { margin: 3px 0 0; color: var(--slate); font-size: 15px; line-height: 1.4; }
   .role { margin: 26px 0 0; color: var(--accent); font-size: 16px; font-weight: 600; line-height: 1.45; }
-  .game ul.points { margin-top: 10px; }
+  .intro { margin: 8px 0 0; font-size: 16.5px; line-height: 1.5; max-width: 52ch; }
+  .game ul.points { margin-top: 14px; }
   .game .tags { margin-top: auto; padding-top: 26px; }
 
   .shots { grid-area: shots; display: flex; justify-content: center; align-items: center; gap: 12px;
@@ -125,7 +126,7 @@
     .store .os { align-self: start; }
     .store .nums { text-align: left; }
   }
-  .game ul.points, .tile ul.points, .other ul.points, .job ul { margin: 18px 0 0; padding-left: 18px; font-size: 15.5px; line-height: 1.55; }
+  .game ul.points, .sim ul.points, .other ul.points, .job ul { margin: 18px 0 0; padding-left: 18px; font-size: 15.5px; line-height: 1.55; }
   .points li + li, .job li + li { margin-top: 6px; }
   .points li::marker, .job li::marker { color: #a3a8b2; }
   .more { margin-top: 10px; font-size: 15.5px; }
@@ -136,26 +137,62 @@
   .more[open] summary::after { transform: translateY(2px) rotate(-135deg); }
   .more ul.points { margin-top: 8px; }
 
-  /* VR/XR video tiles */
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; }
-  .tile { display: flex; flex-direction: column; min-width: 0; }
-  .thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--mist); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .thumb .play { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
-    padding: 7px 12px 7px 10px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--ink); font-size: 13px; font-weight: 600; }
-  .thumb .play::before { content: ""; width: 0; height: 0; border-left: 9px solid var(--ink); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
-  .thumb:hover .play { background: #fff; color: var(--accent); }
-  .thumb:hover .play::before { border-left-color: var(--accent); }
-  .tile h3 { font-size: 22px; line-height: 1.15; margin-top: 20px; }
-  .tile .context { margin: 6px 0 0; font-size: 14.5px; color: var(--slate); line-height: 1.45; }
-  .tile .tags { margin-top: 18px; }
-  .tile .lead-role { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: #1e2b8f; }
+  /* VR/XR: a dark "screening room" band with video-first simulation cards */
+  .page-section.dark { --night: #0e1117; --panel: #161a22; --line: rgba(255,255,255,.1); --text: #eceef3; --muted: #9ba2ae; --glow: #a5b0ff;
+    background: var(--night); color: var(--text); border-top: 0; }
+  .page-section.dark + .page-section { border-top: 0; }
+  .dark .sub { color: var(--muted); }
+  .dark a { color: var(--glow); }
+  .dark :focus-visible { outline-color: var(--glow); }
+  .dark .tags li { background: rgba(165,176,255,.12); color: #c9cfff; }
+  .dark .points li::marker { color: #5d6472; }
+  .dark .more summary { color: var(--glow); }
+
+  .sims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  /* Every card has the same five parts; subgrid lines them up across a row. */
+  .sim { --pad: 24px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; min-width: 0;
+    background: var(--panel); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden; transition: border-color .25s; }
+  .sim:hover { border-color: rgba(165,176,255,.35); }
+  .thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+  .thumb::before { content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(14,17,23,.6), transparent 34%, transparent 72%, rgba(14,17,23,.35)); }
+  .thumb::after { content: ""; position: absolute; inset: 16px; z-index: 1; pointer-events: none; --c: rgba(255,255,255,.8);
+    background:
+      linear-gradient(var(--c), var(--c)) top left / 20px 2px, linear-gradient(var(--c), var(--c)) top left / 2px 20px,
+      linear-gradient(var(--c), var(--c)) top right / 20px 2px, linear-gradient(var(--c), var(--c)) top right / 2px 20px,
+      linear-gradient(var(--c), var(--c)) bottom left / 20px 2px, linear-gradient(var(--c), var(--c)) bottom left / 2px 20px,
+      linear-gradient(var(--c), var(--c)) bottom right / 20px 2px, linear-gradient(var(--c), var(--c)) bottom right / 2px 20px;
+    background-repeat: no-repeat; transition: inset .35s cubic-bezier(.2,.7,.2,1); }
+  .thumb:hover img { transform: scale(1.04); opacity: 1; }
+  .thumb:hover::after { inset: 10px; }
+  .thumb .hud { position: absolute; top: 26px; left: 28px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+    color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
+  .thumb .hud::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 3px rgba(165,176,255,.25); }
+  .thumb .play { position: absolute; left: 50%; top: 50%; z-index: 2; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.55);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+  .thumb .play::before { content: ""; margin-left: 4px; border-left: 14px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  .thumb:hover .play { background: #fff; transform: scale(1.06); }
+  .thumb:hover .play::before { border-left-color: var(--ink); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .sim-body { display: contents; }
+  .sim-body > * { margin-left: var(--pad); margin-right: var(--pad); }
+  .sim h3 { margin-top: 22px; font-size: 21px; line-height: 1.2; }
+  .sim .intro { margin-top: 8px; margin-bottom: 0; color: var(--text); font-size: 15.5px; line-height: 1.5; }
+  .sim ul.points { margin: 14px var(--pad) 0; padding-top: 14px; border-top: 1px solid var(--line); list-style: none; padding-left: 0;
+    color: #b4bac5; font-size: 14.5px; line-height: 1.5; }
+  .sim .points li { position: relative; padding-left: 16px; }
+  .sim .points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 1px; background: #5d6472; }
+  .sim .tags { align-self: end; padding: 20px 0 24px; }
 
   .others-title { font-size: 27px; margin: 96px 0 0; }
   .others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
-  .other { padding-top: 22px; border-top: 2px solid var(--ink); }
+  .other { padding-top: 22px; border-top: 2px solid var(--text); }
   .other h3 { font-size: 21px; line-height: 1.2; }
-  .other .context { margin: 4px 0 0; font-size: 14.5px; color: var(--slate); }
+  .other .context { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .other ul.points { color: #c4c9d2; }
   .other .tags { margin-top: 18px; }
 
   /* Experience */
@@ -167,9 +204,9 @@
   .job .org { margin: 2px 0 0; color: var(--slate); font-size: 15.5px; }
   .job ul { max-width: 70ch; }
 
-  /* Skills */
+  /* Toolbox */
   .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 48px 0 0; }
-  .skills div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
+  .skills div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
   .skills div:nth-child(-n+2) { border-top: 2px solid var(--ink); }
   .skills dt { font-weight: 600; font-size: 15.5px; }
   .skills dd { margin: 0; color: var(--slate); font-size: 15.5px; line-height: 1.55; }
@@ -198,7 +235,7 @@
     .game-main { padding-bottom: 28px; }
     .stores { background: none; padding-top: 0; }
     .store { background: var(--mist); box-shadow: none; }
-    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills { grid-template-columns: 1fr; }
     .skills div:nth-child(2) { border-top: 1px solid var(--rule); }
   }
@@ -212,7 +249,8 @@
     .page-header { padding: 56px 0 56px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 48px; }
     .page-section { padding: 72px 0; }
-    .tiles, .others { grid-template-columns: 1fr; }
+    .sims, .others { grid-template-columns: 1fr; }
+    .sim { --pad: 20px; }
     .job { grid-template-columns: 1fr; gap: 6px; }
     .skills div { grid-template-columns: 1fr; gap: 6px; }
     .nav .wrap { gap: 20px;
@@ -236,21 +274,20 @@
     <a class="l" href="#mobile">Mobile games</a>
     <a class="l" href="#xr">VR/XR</a>
     <a class="l" href="#experience">Experience</a>
-    <a class="l" href="#skills">Skills</a>
+    <a class="l" href="#skills">Toolbox</a>
     <a class="l" href="#contact">Contact</a>
   </div>
 </nav>
 
 <header class="page-header" id="top">
   <div class="wrap">
-    <p class="status"><span class="dot" aria-hidden="true"></span>Open to Unity roles, relocating to Scotland</p>
+    <p class="status"><span class="dot" aria-hidden="true"></span>Open to new opportunities</p>
     <h1>Oğuzhan Saltik</h1>
     <p class="tagline">Unity developer for mobile games, VR training and the web.</p>
     <p class="lead">
-      I build and live-operate Unity mobile games at Milgame Studio, on titles with 100M+ combined
-      downloads. Before that, I spent four years building VR training simulations on Meta Quest and
-      SteamVR for safety, industrial and defence-industry clients. I own features end to end, from
-      data and APIs through gameplay, UI and store release.
+      I make games and simulations in Unity. Today I build and run live mobile games at Milgame Studio;
+      before that I spent four years making VR training for safety, industrial and defence-industry clients.
+      I like owning a feature end to end, from data and gameplay to UI and release.
     </p>
     <div class="btns">
       <a class="btn primary" href="Oguzhan_Saltik_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
@@ -271,7 +308,7 @@
 <section class="page-section" id="mobile">
   <div class="wrap">
     <h2>Released mobile games</h2>
-    <p class="sub">Developed at Milgame Studio in partnership with publisher Matchingham, and released under different publisher accounts. I have worked on them as part of the live team since 2025.</p>
+    <p class="sub">Games I work on at Milgame Studio, made in partnership with publisher Matchingham and released under several publisher accounts.</p>
     <div class="games">
 
       <article class="game" id="archer-knight">
@@ -283,16 +320,14 @@
               <p class="genre">Stealth archery action</p>
             </div>
           </div>
-          <p class="role">Owner of the meta layer and release manager</p>
+          <p class="role">Meta layer owner and release manager</p>
+          <p class="intro">I built everything around the levels that keeps players coming back, and took the game from soft launch to release.</p>
           <ul class="points">
-            <li>Built the full menu scene and UI architecture: reusable components, UI animations and UI VFX.</li>
-            <li>World map with quest progression, equipment and upgrades, save/load, IAP store and a Ranking Pass (season pass).</li>
-            <li>Map-based quest authoring tool so level designers tune unlock timing, level counts and required stats without code.</li>
+            <li>Menu scene and UI architecture: reusable components, UI animations and UI VFX.</li>
+            <li>World map with quest progression, equipment and upgrades, an IAP store and a Ranking Pass season pass.</li>
+            <li>A quest-authoring tool so level designers tune unlock timing, level counts and required stats without code.</li>
+            <li>Soft launch with Worldwide and US cohorts; the data reshaped level order, unlock pacing and onboarding. Live events run on Remote Config.</li>
           </ul>
-          <details class="more"><summary>More details</summary><ul class="points">
-            <li>Ran soft launch with Worldwide and US cohorts; used the data to rework level order, UI unlock pacing and onboarding.</li>
-            <li>Live events driven entirely by Firebase Remote Config.</li>
-          </ul></details>
           <ul class="tags" aria-label="Tech used"><li>Unity</li><li>C#</li><li>uGUI</li><li>DOTween</li><li>Shader Graph</li><li>ScriptableObjects</li><li>Remote Config</li><li>Unity IAP</li></ul>
         </div>
         <div class="shots"><img src="images/archer-knight-1.jpg" alt="" loading="lazy"><img src="images/archer-knight-2.jpg" alt="" loading="lazy"><img src="images/archer-knight-3.jpg" alt="" loading="lazy"></div>
@@ -312,10 +347,11 @@
             </div>
           </div>
           <p class="role">Live ops &amp; monetisation developer</p>
+          <p class="intro">A live shooter with 10M+ downloads. My job is to grow revenue without costing retention.</p>
           <ul class="points">
-            <li>Designed and implemented ad placements, validated through A/B tests, improving ARPU.</li>
-            <li>Remote Config experiments, e.g. double-interstitial flows tested against retention impact.</li>
-            <li>SDK maintenance and Unity version upgrades on a live title with a large install base.</li>
+            <li>Designed new ad placements and proved them with A/B tests; ARPU went up.</li>
+            <li>Remote Config experiments such as a double-interstitial flow, measured against retention.</li>
+            <li>Kept SDKs and the Unity version current on a title with a large install base.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>AppLovin MAX</li><li>AdMob</li><li>AdMost</li><li>Firebase</li><li>Adjust</li><li>Crashlytics</li><li>Profiler</li></ul>
         </div>
@@ -336,10 +372,11 @@
             </div>
           </div>
           <p class="role">Live ops &amp; monetisation developer</p>
+          <p class="intro">A sniper game updated 25+ times since 2024. I build the systems players spend on: passes, subscriptions and offers.</p>
           <ul class="points">
-            <li>Subscription, Destiny Pass and bundle/offer systems.</li>
-            <li>Ad-watch ladder: escalating rewards for consecutive rewarded ads.</li>
-            <li>A/B tests via Remote Config on interstitial ARPU and retention.</li>
+            <li>Subscriptions, the Destiny Pass, and bundle and offer systems.</li>
+            <li>An ad-watch ladder that raises the reward with each consecutive rewarded ad.</li>
+            <li>Remote Config A/B tests weighing interstitial ARPU against retention.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>Unity IAP subscriptions</li><li>AdMost</li><li>Remote Config</li><li>Adjust</li><li>A/B testing</li></ul>
         </div>
@@ -359,11 +396,12 @@
               <p class="genre">Colour-sorting puzzle with home-decoration meta</p>
             </div>
           </div>
-          <p class="role">Menu, UI and meta systems developer (launch title)</p>
+          <p class="role">Menu, UI and meta systems developer</p>
+          <p class="intro">A new game I worked on from the first build to its October 2026 launch.</p>
           <ul class="points">
-            <li>Shipped all menu and UI systems from zero to launch: shop, profile editing, offer popups.</li>
-            <li>Level flow popups, onboarding and tutorial flows, and booster mechanics.</li>
-            <li>Meta progression: room progression and area unlocks, with UI animations and UI VFX.</li>
+            <li>Every menu and UI system from zero to launch: shop, profile editing and offer popups.</li>
+            <li>Level-flow popups, onboarding and tutorials, and booster mechanics.</li>
+            <li>Room progression and area unlocks for the decoration meta, with UI animations and VFX.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>URP</li><li>uGUI</li><li>TextMeshPro</li><li>DOTween</li><li>Particle System</li><li>Unity IAP</li></ul>
         </div>
@@ -377,79 +415,88 @@
   </div>
 </section>
 
-<section class="page-section" id="xr">
+<section class="page-section dark" id="xr">
   <div class="wrap">
     <h2>VR/XR &amp; simulation</h2>
-    <p class="sub">Built at Simovate (2021–2025) on Meta Quest and SteamVR with OpenXR, XR Interaction Toolkit, Meta XR SDK and hand tracking.</p>
-    <div class="tiles">
+    <p class="sub">Training simulations I built at Simovate (2021–2025) for Meta Quest and SteamVR, several of them paired with real hardware.</p>
+    <div class="sims">
 
-      <article class="tile">
-        <a class="thumb" href="https://www.youtube.com/watch?v=zdJd8TPQDco" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/zdJd8TPQDco/hqdefault.jpg" alt="VR Fire Extinguishing training video" loading="lazy"><span class="play">Play video</span></a>
-        <h3>VR Fire Extinguishing &amp; OHS Training</h3>
-        <p class="context">Meta Quest, 2024. Client: a major Turkish defence-industry corporation.</p>
-        <p class="lead-role">Development lead in a team of 4</p>
-        <ul class="points">
-          <li>Technical decisions per scenario and schedule management.</li>
-          <li>A real fire extinguisher as the controller: trigger state and squeeze intensity streamed over Bluetooth Low Energy, with a mounted Quest controller for nozzle direction.</li>
-          <li>Fire simulation by fire class and environment, procedural safety rules, fire spread and smoke-based health loss.</li>
-        </ul>
-        <details class="more"><summary>More details</summary><ul class="points">
-          <li>5+ fire-extinguishing and occupational health &amp; safety scenarios.</li>
-        </ul></details>
-        <ul class="tags"><li>Unity</li><li>C#</li><li>BLE</li><li>Meta Quest</li><li>Hardware integration</li></ul>
+      <article class="sim">
+        <a class="thumb" href="https://www.youtube.com/watch?v=zdJd8TPQDco" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/zdJd8TPQDco/hqdefault.jpg" alt="VR Fire Extinguishing training video" loading="lazy"><span class="hud">Safety training</span><span class="play"><span class="vh">Play video</span></span></a>
+        <div class="sim-body">
+          <h3>VR Fire Extinguishing &amp; OHS Training</h3>
+          <p class="intro">Trainees put out fires in VR while holding a real extinguisher.</p>
+          <ul class="points">
+            <li>Led a team of 4 on 5+ fire and occupational health &amp; safety scenarios for a major Turkish defence-industry corporation.</li>
+            <li>The extinguisher streams trigger state and squeeze intensity over Bluetooth Low Energy; a mounted Quest controller tracks the nozzle.</li>
+          </ul>
+          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>BLE</li><li>Meta Quest</li></ul>
+        </div>
       </article>
 
-      <article class="tile">
-        <a class="thumb" href="https://www.youtube.com/watch?v=MXsglQLTycc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MXsglQLTycc/hqdefault.jpg" alt="Overhead crane digital twin video" loading="lazy"><span class="play">Play video</span></a>
-        <h3>Overhead (Bridge) Crane Digital Twin</h3>
-        <p class="context">Quest and SteamVR</p>
-        <ul class="points">
-          <li>Bridge-crane simulation operated from a real crane operator seat, with realistic crane mechanics and training scenarios.</li>
-          <li>Part of 10+ VR digital-twin scenarios used by 100+ operators.</li>
-        </ul>
-        <ul class="tags"><li>Digital twin</li><li>Physics</li><li>SteamVR</li></ul>
+      <article class="sim">
+        <a class="thumb" href="https://www.youtube.com/watch?v=MXsglQLTycc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MXsglQLTycc/hqdefault.jpg" alt="Overhead crane digital twin video" loading="lazy"><span class="hud">Digital twin</span><span class="play"><span class="vh">Play video</span></span></a>
+        <div class="sim-body">
+          <h3>Overhead (Bridge) Crane Digital Twin</h3>
+          <p class="intro">Operators practise driving an overhead crane from a real operator seat.</p>
+          <ul class="points">
+            <li>Realistic bridge-crane mechanics and training scenarios on Quest and SteamVR.</li>
+            <li>One of 10+ VR digital-twin scenarios used by 100+ operators.</li>
+          </ul>
+          <ul class="tags" aria-label="Tech used"><li>Digital twin</li><li>Physics</li><li>SteamVR</li></ul>
+        </div>
       </article>
 
-      <article class="tile">
-        <a class="thumb" href="https://www.youtube.com/watch?v=ZBUL6s2iVXA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/ZBUL6s2iVXA/hqdefault.jpg" alt="VR combat simulation on Omni treadmill video" loading="lazy"><span class="play">Play video</span></a>
-        <h3>VR Combat Simulation on Omni Treadmill</h3>
-        <p class="context">Omnidirectional treadmill integration</p>
-        <ul class="points">
-          <li>Village-defence scenario where the trainee walks on an Omni treadmill, aims a weapon and neutralises attackers.</li>
-          <li>Integrated the Omni locomotion device into Unity so physical walking maps naturally to in-game movement.</li>
-        </ul>
-        <ul class="tags"><li>Locomotion</li><li>Hardware integration</li></ul>
+      <article class="sim">
+        <a class="thumb" href="https://www.youtube.com/watch?v=ZBUL6s2iVXA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/ZBUL6s2iVXA/hqdefault.jpg" alt="VR combat simulation on Omni treadmill video" loading="lazy"><span class="hud">Combat simulation</span><span class="play"><span class="vh">Play video</span></span></a>
+        <div class="sim-body">
+          <h3>VR Combat Simulation on Omni Treadmill</h3>
+          <p class="intro">Trainees defend a village by physically walking, aiming and firing on a treadmill.</p>
+          <ul class="points">
+            <li>Integrated the Omni omnidirectional treadmill into Unity as the locomotion device.</li>
+            <li>Real walking on the treadmill maps naturally to in-game movement.</li>
+          </ul>
+          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>Locomotion</li><li>Hardware integration</li></ul>
+        </div>
       </article>
 
-      <article class="tile">
-        <a class="thumb" href="https://www.youtube.com/watch?v=gGHh8WsWZe4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/gGHh8WsWZe4/hqdefault.jpg" alt="F-16 VR maintenance training video" loading="lazy"><span class="play">Play video</span></a>
-        <h3>VR Maintenance Training: F-16</h3>
-        <p class="context">Meta Quest</p>
-        <ul class="points">
-          <li>Part disassembly and assembly interactions for aircraft maintenance training.</li>
-        </ul>
-        <ul class="tags"><li>XR Interaction Toolkit</li><li>Maintenance training</li></ul>
+      <article class="sim">
+        <a class="thumb" href="https://www.youtube.com/watch?v=gGHh8WsWZe4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/gGHh8WsWZe4/hqdefault.jpg" alt="F-16 VR maintenance training video" loading="lazy"><span class="hud">Maintenance training</span><span class="play"><span class="vh">Play video</span></span></a>
+        <div class="sim-body">
+          <h3>VR Maintenance Training: F-16</h3>
+          <p class="intro">Technicians take aircraft parts apart and put them back together in VR.</p>
+          <ul class="points">
+            <li>Part disassembly and assembly interactions for aircraft maintenance training.</li>
+            <li>Built for Meta Quest with the XR Interaction Toolkit.</li>
+          </ul>
+          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>XR Interaction Toolkit</li><li>Meta Quest</li></ul>
+        </div>
       </article>
 
-      <article class="tile">
-        <a class="thumb" href="https://www.youtube.com/watch?v=G9BuloOF0hA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/G9BuloOF0hA/hqdefault.jpg" alt="VR assembly training video" loading="lazy"><span class="play">Play video</span></a>
-        <h3>VR Assembly Training: B&amp;B Renewable Energy</h3>
-        <p class="context">Built on my reusable VR maintenance framework</p>
-        <ul class="points">
-          <li>Screw removal and fastening, part placement, and procedure-step tracking with step forward/back.</li>
-        </ul>
-        <ul class="tags"><li>Scenario engine</li><li>Reusable modules</li></ul>
+      <article class="sim">
+        <a class="thumb" href="https://www.youtube.com/watch?v=G9BuloOF0hA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/G9BuloOF0hA/hqdefault.jpg" alt="VR assembly training video" loading="lazy"><span class="hud">Assembly training</span><span class="play"><span class="vh">Play video</span></span></a>
+        <div class="sim-body">
+          <h3>VR Assembly Training: B&amp;B Renewable Energy</h3>
+          <p class="intro">Trainees work through an assembly procedure one step at a time.</p>
+          <ul class="points">
+            <li>Screw removal and fastening, part placement, and procedure-step tracking with step forward/back.</li>
+            <li>Built on my reusable VR maintenance framework.</li>
+          </ul>
+          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>Scenario engine</li><li>Reusable modules</li></ul>
+        </div>
       </article>
 
-      <article class="tile">
-        <a class="thumb" href="https://www.youtube.com/watch?v=aOiFNy1WqfU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/aOiFNy1WqfU/hqdefault.jpg" alt="Simovia multiplayer trivia game video" loading="lazy"><span class="play">Play video</span></a>
-        <h3>Simovia: Multiplayer Trivia Training Game</h3>
-        <p class="context">Mobile and web, built end to end, solo</p>
-        <ul class="points">
-          <li>Multiplayer mobile trivia game in Unity for corporate training.</li>
-          <li>Web admin panel where trainers create questions that are served in-game.</li>
-        </ul>
-        <ul class="tags"><li>Unity</li><li>Multiplayer</li><li>Web admin</li></ul>
+      <article class="sim">
+        <a class="thumb" href="https://www.youtube.com/watch?v=aOiFNy1WqfU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/aOiFNy1WqfU/hqdefault.jpg" alt="Simovia multiplayer trivia game video" loading="lazy"><span class="hud">Training game</span><span class="play"><span class="vh">Play video</span></span></a>
+        <div class="sim-body">
+          <h3>Simovia: Multiplayer Trivia Training Game</h3>
+          <p class="intro">Staff training turned into a multiplayer quiz, with questions written by trainers.</p>
+          <ul class="points">
+            <li>Multiplayer mobile trivia game in Unity, built end to end, solo.</li>
+            <li>Web admin panel where trainers create questions that are served in-game.</li>
+          </ul>
+          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>Multiplayer</li><li>Web admin</li></ul>
+        </div>
       </article>
 
     </div>
@@ -492,10 +539,10 @@
           <h3>Game Developer, Unity</h3>
           <p class="org">Milgame Studio</p>
           <ul>
-            <li>Gameplay, UI and progression systems in C# for Unity 2D/3D casual mobile titles.</li>
-            <li>Own monetisation and live ops: currency economies, IAP, AppLovin MAX/AdMob ads, live events and offers.</li>
-            <li>Firebase and Adjust analytics across titles with 100M+ combined downloads; A/B testing.</li>
-            <li>CPU, memory and frame-time optimisation; build, QA and store releases for Android and iOS.</li>
+            <li>Gameplay, UI and progression systems in C# for casual Unity 2D/3D mobile games.</li>
+            <li>I own monetisation and live ops: in-game economies, IAP, AppLovin MAX and AdMob ads, live events and offers.</li>
+            <li>Firebase and Adjust analytics and A/B testing across titles with 100M+ combined downloads.</li>
+            <li>CPU, memory and frame-time optimisation; builds, QA and store releases on Android and iOS.</li>
           </ul>
         </div>
       </div>
@@ -505,10 +552,10 @@
           <h3>Software Engineer, VR/AR Simulation &amp; Training</h3>
           <p class="org">Simovate</p>
           <ul>
-            <li>VR/AR training applications in Unity for safety, industrial and defence-industry clients.</li>
+            <li>VR/AR training apps in Unity for safety, industrial and defence-industry clients.</li>
             <li>10+ VR digital-twin scenarios, including crane operation, used by 100+ operators on Quest and SteamVR.</li>
-            <li>Reusable Unity VR modules and interaction frameworks that sped up new simulation projects.</li>
-            <li>Owned the ASP.NET MVC reporting app for trainee sessions.</li>
+            <li>Reusable VR modules and interaction frameworks that sped up new simulation projects.</li>
+            <li>Owned the ASP.NET MVC reporting app that trainers use to review sessions.</li>
           </ul>
         </div>
       </div>
@@ -517,7 +564,7 @@
         <div>
           <h3>Web Application Developer Intern</h3>
           <p class="org">PTT A.Ş.</p>
-          <ul><li>Full-stack development and debugging of internal Java/JSP web applications.</li></ul>
+          <ul><li>Full-stack development and debugging on internal Java/JSP web applications.</li></ul>
         </div>
       </div>
       <div class="job">
@@ -533,14 +580,12 @@
 
 <section class="page-section" id="skills">
   <div class="wrap">
-    <h2>Skills</h2>
+    <h2>Toolbox</h2>
     <dl class="skills">
-      <div><dt>Game development</dt><dd>Unity 2D/3D, URP, gameplay and UI systems, ScriptableObjects, Addressables, editor tools, DOTween, Shader Graph</dd></div>
-      <div><dt>Architecture</dt><dd>Zenject/VContainer (DI), event bus, MVC/MVP, state machines, async/await</dd></div>
-      <div><dt>Live ops &amp; analytics</dt><dd>Unity IAP (incl. subscriptions), AppLovin MAX, AdMob, AdMost, Firebase, Adjust, A/B testing, LTV/ARPDAU, retention</dd></div>
-      <div><dt>XR &amp; simulation</dt><dd>OpenXR, XR Interaction Toolkit, Meta XR SDK, hand tracking, Meta Quest, SteamVR, digital twins</dd></div>
-      <div><dt>Web</dt><dd>React, JavaScript, HTML/CSS, ASP.NET MVC, Entity Framework, Django (DRF), REST, JWT</dd></div>
-      <div><dt>Languages &amp; tools</dt><dd>C#, C/C++, Python, Java, SQL, Git, Docker, Unity Profiler, Memory Profiler, Frame Debugger</dd></div>
+      <div><dt>Games</dt><dd><ul class="tags"><li>Unity</li><li>C#</li><li>URP</li><li>uGUI</li><li>ScriptableObjects</li><li>Addressables</li><li>DOTween</li><li>Shader Graph</li><li>Editor tools</li><li>Zenject / VContainer</li><li>Unity Profiler</li></ul></dd></div>
+      <div><dt>Live ops</dt><dd><ul class="tags"><li>Unity IAP</li><li>AppLovin MAX</li><li>AdMob</li><li>AdMost</li><li>Firebase</li><li>Remote Config</li><li>Adjust</li><li>A/B testing</li></ul></dd></div>
+      <div><dt>XR</dt><dd><ul class="tags"><li>OpenXR</li><li>XR Interaction Toolkit</li><li>Meta XR SDK</li><li>Hand tracking</li><li>Meta Quest</li><li>SteamVR</li></ul></dd></div>
+      <div><dt>Beyond Unity</dt><dd><ul class="tags"><li>ASP.NET MVC</li><li>Entity Framework</li><li>React</li><li>Python</li><li>SQL</li><li>Git</li></ul></dd></div>
     </dl>
   </div>
 </section>
@@ -549,7 +594,7 @@
 <footer class="page-footer" id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <p>Based in Ankara, Türkiye, and looking to relocate to Scotland.</p>
+    <p>Based in Ankara, Türkiye. If you'd like to work together or just talk games, drop me a line.</p>
     <a class="mail" href="mailto:saltikoguzhan98@gmail.com">saltikoguzhan98@gmail.com</a>
     <div class="btns">
       <a class="btn" href="https://linkedin.com/in/oguzhan-saltik" target="_blank" rel="noopener">LinkedIn</a>
