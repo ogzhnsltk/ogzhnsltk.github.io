@@ -15,6 +15,15 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: 12px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px;
+    background: var(--accent); color: #04121c; font-weight: 700; }
+  .skip:focus { top: 10px; text-decoration: none; }
+  section, header, footer { scroll-margin-top: 56px; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -28,7 +37,11 @@
   }
   nav .wrap { display: flex; gap: 20px; align-items: center; height: 56px; overflow-x: auto; }
   nav .brand { font-weight: 700; color: var(--text); margin-right: auto; white-space: nowrap; }
-  nav a.l { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  nav a.l { position: relative; color: var(--muted); font-size: 14px; white-space: nowrap; transition: color .2s; }
+  nav a.l:hover { color: var(--text); text-decoration: none; }
+  nav a.l.active { color: var(--text); }
+  nav a.l.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -16px; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; }
   header { padding: 72px 0 48px; }
   h1 { font-size: clamp(32px, 5vw, 48px); margin: 0 0 8px; line-height: 1.15; }
   .tagline { font-size: 20px; color: var(--muted); margin: 0 0 20px; }
@@ -61,7 +74,14 @@
   .thumb { position: relative; display: block; aspect-ratio: 16/9; background: #000; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; transition: opacity .2s; }
   .thumb:hover img { opacity: 1; }
-  .thumb::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center;
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; aspect-ratio: 16/9; background: #000; overflow: hidden; }
+  .shots img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;
+    opacity: .9; transition: opacity .2s, transform .3s; }
+  .shots:hover img { opacity: 1; transform: scale(1.03); }
+  .head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+  .head .icon { width: 56px; height: 56px; border-radius: 13px; flex: none; border: 1px solid var(--line); }
+  .head .meta { margin-bottom: 0; }
+  .thumb::after { content: "▶"; content: "▶" / ""; position: absolute; inset: 0; display: grid; place-items: center;
     font-size: 40px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
   .star { font-size: 12px; font-weight: 700; color: #04121c; background: var(--accent); padding: 2px 8px;
     border-radius: 999px; margin-left: 6px; vertical-align: middle; }
@@ -79,12 +99,19 @@
   @media (max-width: 640px) {
     .timeline .item { grid-template-columns: 1fr; gap: 4px; }
     header { padding: 48px 0 32px; }
+    nav .wrap { gap: 16px; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+      mask-image: linear-gradient(90deg, #000 85%, transparent); }
+    nav .wrap::-webkit-scrollbar { display: none; }
+    nav .wrap > :last-child { padding-right: 32px; }
   }
 </style>
 </head>
 <body>
 
-<nav>
+<a class="skip" href="#mobile">Skip to content</a>
+
+<nav aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top">Oğuzhan Saltik</a>
     <a class="l" href="#mobile">Mobile games</a>
@@ -127,9 +154,18 @@
     <p class="sub">Developed at Milgame Studio in partnership with publisher Matchingham, and released under different publisher accounts. I have worked on them as part of the live team since 2025.</p>
     <div class="grid">
 
-      <article class="card"><div class="body">
-        <h3>Archer Knight: The Savior <span class="star">Ownership</span></h3>
-        <div class="meta">Stealth archery action · Android · 100K+ downloads · 4.2★ (460+ reviews)</div>
+      <article class="card">
+        <a class="shots" href="https://play.google.com/store/apps/details?id=com.horse.archery.attack" target="_blank" rel="noopener" aria-label="Archer Knight: The Savior on Google Play">
+          <img src="images/archer-knight-1.jpg" alt="" loading="lazy"><img src="images/archer-knight-2.jpg" alt="" loading="lazy"><img src="images/archer-knight-3.jpg" alt="" loading="lazy">
+        </a>
+        <div class="body">
+        <div class="head">
+          <img class="icon" src="images/archer-knight-icon.jpg" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Archer Knight: The Savior <span class="star">Ownership</span></h3>
+            <div class="meta">Stealth archery action · Android · 100K+ downloads · 4.2★ (460+ reviews)</div>
+          </div>
+        </div>
         <div class="role">Owner of the meta layer and release manager</div>
         <ul>
           <li>Built the full menu scene and UI architecture: reusable components, UI animations and UI VFX.</li>
@@ -142,9 +178,18 @@
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.horse.archery.attack" target="_blank" rel="noopener">Google Play →</a></div>
       </div></article>
 
-      <article class="card"><div class="body">
-        <h3>Sniper Attack 3D: Shooting War</h3>
-        <div class="meta">Casual FPS · Android · 10M+ downloads · 4.8★ (~630K reviews)</div>
+      <article class="card">
+        <a class="shots" href="https://play.google.com/store/apps/details?id=com.matchingham.sniperattack" target="_blank" rel="noopener" aria-label="Sniper Attack 3D: Shooting War on Google Play">
+          <img src="images/sniper-attack-1.jpg" alt="" loading="lazy"><img src="images/sniper-attack-2.jpg" alt="" loading="lazy"><img src="images/sniper-attack-3.jpg" alt="" loading="lazy">
+        </a>
+        <div class="body">
+        <div class="head">
+          <img class="icon" src="images/sniper-attack-icon.jpg" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Sniper Attack 3D: Shooting War</h3>
+            <div class="meta">Casual FPS · Android · 10M+ downloads · 4.8★ (~630K reviews)</div>
+          </div>
+        </div>
         <div class="role">Live ops &amp; monetisation developer</div>
         <ul>
           <li>Designed and implemented ad placements, validated through A/B tests, improving ARPU.</li>
@@ -155,9 +200,18 @@
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.matchingham.sniperattack" target="_blank" rel="noopener">Google Play →</a></div>
       </div></article>
 
-      <article class="card"><div class="body">
-        <h3>Sniper Destiny: Lone Wolf</h3>
-        <div class="meta">Sniper FPS · iOS · 4.5★ (785 ratings, App Store TR) · 25+ updates since 2024</div>
+      <article class="card">
+        <a class="shots" href="https://apps.apple.com/tr/app/sniper-destiny-lone-wolf/id6477753862" target="_blank" rel="noopener" aria-label="Sniper Destiny: Lone Wolf on the App Store">
+          <img src="images/sniper-destiny-1.webp" alt="" loading="lazy"><img src="images/sniper-destiny-2.webp" alt="" loading="lazy"><img src="images/sniper-destiny-3.webp" alt="" loading="lazy">
+        </a>
+        <div class="body">
+        <div class="head">
+          <img class="icon" src="images/sniper-destiny-icon.webp" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Sniper Destiny: Lone Wolf</h3>
+            <div class="meta">Sniper FPS · iOS · 4.5★ (785 ratings, App Store TR) · 25+ updates since 2024</div>
+          </div>
+        </div>
         <div class="role">Live ops &amp; monetisation developer</div>
         <ul>
           <li>Subscription, Destiny Pass and bundle/offer systems.</li>
@@ -168,9 +222,18 @@
         <div class="links"><a href="https://apps.apple.com/tr/app/sniper-destiny-lone-wolf/id6477753862" target="_blank" rel="noopener">App Store →</a></div>
       </div></article>
 
-      <article class="card"><div class="body">
-        <h3>Bottle Color Flow</h3>
-        <div class="meta">Colour-sorting puzzle with home-decoration meta · iOS · released October 2026</div>
+      <article class="card">
+        <a class="shots" href="https://apps.apple.com/tr/app/bottle-color-flow/id6811878544" target="_blank" rel="noopener" aria-label="Bottle Color Flow on the App Store">
+          <img src="images/bottle-color-flow-1.webp" alt="" loading="lazy"><img src="images/bottle-color-flow-2.webp" alt="" loading="lazy"><img src="images/bottle-color-flow-3.webp" alt="" loading="lazy">
+        </a>
+        <div class="body">
+        <div class="head">
+          <img class="icon" src="images/bottle-color-flow-icon.webp" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <h3>Bottle Color Flow</h3>
+            <div class="meta">Colour-sorting puzzle with home-decoration meta · iOS · released October 2026</div>
+          </div>
+        </div>
         <div class="role">Menu, UI and meta systems developer (launch title)</div>
         <ul>
           <li>Shipped all menu and UI systems from zero to launch: shop, profile editing, offer popups.</li>
@@ -354,7 +417,7 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <p>Based in Ankara, Türkiye, and looking to relocate to Scotland. I'm in Scotland from 14 December 2026 and happy to meet in person.</p>
+    <p>Based in Ankara, Türkiye, and looking to relocate to Scotland.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:saltikoguzhan98@gmail.com">saltikoguzhan98@gmail.com</a>
       <a class="btn" href="https://linkedin.com/in/oguzhan-saltik" target="_blank" rel="noopener">LinkedIn</a>
@@ -362,6 +425,31 @@
     </div>
   </div>
 </footer>
+
+<script>
+  // Highlight the nav link for the section currently in view.
+  (function () {
+    var links = document.querySelectorAll('nav a.l');
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+        var a = byId[e.target.id];
+        if (a) {
+          a.classList.add('active'); a.setAttribute('aria-current', 'true');
+          var w = a.parentNode;
+          if (w.scrollWidth > w.clientWidth) {
+            w.scrollLeft += a.getBoundingClientRect().left - w.getBoundingClientRect().left - (w.clientWidth - a.offsetWidth) / 2;
+          }
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('header, section, footer').forEach(function (s) { io.observe(s); });
+  })();
+</script>
 
 </body>
 </html>
