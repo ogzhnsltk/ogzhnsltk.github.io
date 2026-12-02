@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oğuzhan Saltik · Unity Developer · Mobile Games · VR/XR</title>
-<meta name="description" content="Unity developer making mobile games (100M+ combined downloads) and VR training simulations for Meta Quest and SteamVR.">
-<meta property="og:title" content="Oğuzhan Saltik · Unity Developer · Mobile Games · VR/XR">
+<title>Oğuzhan Saltık · Software Engineer · Unity Games, VR/AR, Full-Stack Web</title>
+<meta name="description" content="Software engineer building Unity mobile games (100M+ combined downloads), VR/AR training simulations for Meta Quest and SteamVR, and full-stack web apps.">
+<meta property="og:title" content="Oğuzhan Saltık · Software Engineer · Unity Games, VR/AR, Full-Stack Web">
 <meta property="og:description" content="Unity mobile games with 100M+ combined downloads, VR/XR training simulations on Meta Quest and SteamVR, and full-stack web.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +74,16 @@
   .page-header .wrap > :nth-child(4) { animation-delay: .2s; }
   .page-header .wrap > :nth-child(5) { animation-delay: .26s; }
   .page-header .wrap > :nth-child(6) { animation-delay: .34s; }
+  .page-header .wrap > :nth-child(7) { animation-delay: .42s; }
+
+  /* What I do: four focus areas under the intro */
+  .focus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 56px 0 0; padding: 0; list-style: none; }
+  .focus > li { display: flex; flex-direction: column; min-width: 0; padding: 22px 22px 20px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); }
+  .focus .k { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .focus h3 { margin-top: 8px; font-size: 21px; line-height: 1.2; }
+  .focus p { margin: 8px 0 0; color: var(--slate); font-size: 15px; line-height: 1.5; }
+  .focus .tags { margin-top: auto; padding-top: 18px; }
+  .focus .tags li { font-size: 13px; padding: 6px 9px; }
 
   /* Sections */
   .page-section { padding: 96px 0; border-top: 1px solid var(--rule); }
@@ -236,6 +246,7 @@
     .stores { background: none; padding-top: 0; }
     .store { background: var(--mist); box-shadow: none; }
     .sims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills { grid-template-columns: 1fr; }
     .skills div:nth-child(2) { border-top: 1px solid var(--rule); }
   }
@@ -249,7 +260,8 @@
     .page-header { padding: 56px 0 56px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 48px; }
     .page-section { padding: 72px 0; }
-    .sims, .others { grid-template-columns: 1fr; }
+    .sims, .others, .focus { grid-template-columns: 1fr; }
+    .focus { margin-top: 40px; }
     .sim { --pad: 20px; }
     .job { grid-template-columns: 1fr; gap: 6px; }
     .skills div { grid-template-columns: 1fr; gap: 6px; }
@@ -269,7 +281,7 @@
 
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top">Oğuzhan Saltik</a>
+    <a class="brand" href="#top">Oğuzhan Saltık</a>
     <a class="l" href="#top">About</a>
     <a class="l" href="#mobile">Mobile games</a>
     <a class="l" href="#xr">VR/XR</a>
@@ -282,12 +294,12 @@
 <header class="page-header" id="top">
   <div class="wrap">
     <p class="status"><span class="dot" aria-hidden="true"></span>Open to new opportunities</p>
-    <h1>Oğuzhan Saltik</h1>
-    <p class="tagline">Unity developer for mobile games, VR training and the web.</p>
+    <h1>Oğuzhan Saltık</h1>
+    <p class="tagline">Software engineer: Unity games, VR/AR training simulations and full-stack web.</p>
     <p class="lead">
-      I make games and simulations in Unity. Today I build and run live mobile games at Milgame Studio;
-      before that I spent four years making VR training for safety, industrial and defence-industry clients.
-      I like owning a feature end to end, from data and gameplay to UI and release.
+      Five years of building software across games, XR and the web. Today I build and run live Unity mobile games at Milgame Studio;
+      before that I spent four years making VR/AR training for safety, industrial and defence-industry clients,
+      plus the web app trainers use to review sessions. I like owning a feature end to end, from database and API to gameplay, interface and release.
     </p>
     <div class="btns">
       <a class="btn primary" href="Oguzhan_Saltik_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
@@ -295,6 +307,32 @@
       <a class="btn" href="https://linkedin.com/in/oguzhan-saltik" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/ogzhnsltk" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <ul class="focus" aria-label="What I do">
+      <li>
+        <span class="k">Games</span>
+        <h3>Unity game development</h3>
+        <p>Mobile games for Android and iOS: gameplay, UI, progression, monetisation and live ops through to store release.</p>
+        <ul class="tags"><li>Unity</li><li>C#</li><li>Android &amp; iOS</li><li>Live ops</li></ul>
+      </li>
+      <li>
+        <span class="k">XR</span>
+        <h3>VR/AR simulation &amp; training</h3>
+        <p>Training simulations and digital twins for safety, industrial and defence-industry clients.</p>
+        <ul class="tags"><li>Meta Quest</li><li>SteamVR</li><li>OpenXR</li><li>Hand tracking</li></ul>
+      </li>
+      <li>
+        <span class="k">Web</span>
+        <h3>Full-stack web</h3>
+        <p>Front end to back end: interfaces in React, REST APIs, databases and admin or reporting apps.</p>
+        <ul class="tags"><li>React</li><li>ASP.NET MVC</li><li>Django REST</li><li>SQL</li></ul>
+      </li>
+      <li>
+        <span class="k">Engineering</span>
+        <h3>Software engineering</h3>
+        <p>Reusable modules and frameworks, client-server multiplayer, editor tooling and performance profiling.</p>
+        <ul class="tags"><li>C# / .NET</li><li>Python</li><li>Netcode</li><li>Git</li></ul>
+      </li>
+    </ul>
     <dl class="stats">
       <div><dt>professional experience</dt><dd>5 years</dd></div>
       <div><dt>combined downloads across live mobile titles</dt><dd>100M+</dd></div>
@@ -308,7 +346,7 @@
 <section class="page-section" id="mobile">
   <div class="wrap">
     <h2>Released mobile games</h2>
-    <p class="sub">Games I work on at Milgame Studio, made in partnership with publisher Matchingham and released under several publisher accounts.</p>
+    <p class="sub">Games I work on at Milgame Studio, released under several publisher accounts.</p>
     <div class="games">
 
       <article class="game" id="archer-knight">
@@ -584,8 +622,10 @@
     <dl class="skills">
       <div><dt>Games</dt><dd><ul class="tags"><li>Unity</li><li>C#</li><li>URP</li><li>uGUI</li><li>ScriptableObjects</li><li>Addressables</li><li>DOTween</li><li>Shader Graph</li><li>Editor tools</li><li>Zenject / VContainer</li><li>Unity Profiler</li></ul></dd></div>
       <div><dt>Live ops</dt><dd><ul class="tags"><li>Unity IAP</li><li>AppLovin MAX</li><li>AdMob</li><li>AdMost</li><li>Firebase</li><li>Remote Config</li><li>Adjust</li><li>A/B testing</li></ul></dd></div>
-      <div><dt>XR</dt><dd><ul class="tags"><li>OpenXR</li><li>XR Interaction Toolkit</li><li>Meta XR SDK</li><li>Hand tracking</li><li>Meta Quest</li><li>SteamVR</li></ul></dd></div>
-      <div><dt>Beyond Unity</dt><dd><ul class="tags"><li>ASP.NET MVC</li><li>Entity Framework</li><li>React</li><li>Python</li><li>SQL</li><li>Git</li></ul></dd></div>
+      <div><dt>XR</dt><dd><ul class="tags"><li>OpenXR</li><li>XR Interaction Toolkit</li><li>Meta XR SDK</li><li>Hand tracking</li><li>Meta Quest</li><li>SteamVR</li><li>Digital twins</li></ul></dd></div>
+      <div><dt>Web</dt><dd><ul class="tags"><li>React</li><li>JavaScript</li><li>HTML/CSS</li><li>ASP.NET MVC</li><li>Entity Framework</li><li>Django (DRF)</li><li>REST</li><li>JWT</li></ul></dd></div>
+      <div><dt>Networking &amp; data</dt><dd><ul class="tags"><li>Netcode for GameObjects</li><li>Client-server sync</li><li>SQL</li><li>Code-first schemas</li><li>PHP</li><li>Docker</li></ul></dd></div>
+      <div><dt>Languages</dt><dd><ul class="tags"><li>C#</li><li>C/C++</li><li>Python</li><li>Java</li><li>SQL</li><li>Git</li></ul></dd></div>
     </dl>
   </div>
 </section>
