@@ -53,7 +53,7 @@
   .page-header { padding: 88px 0 72px; }
   .status { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 28px; font-size: 15px; color: var(--slate); }
   .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; }
-  h1 { font-size: clamp(56px, 11vw, 132px); line-height: .92; letter-spacing: -0.035em; font-weight: 700; margin-left: -0.04em; }
+  h1 { font-size: clamp(52px, 8vw, 92px); line-height: .92; letter-spacing: -0.035em; font-weight: 700; margin-left: -0.04em; }
   .tagline { font-size: clamp(21px, 2.4vw, 27px); font-stretch: var(--narrow); font-weight: 500; margin: 20px 0 0; line-height: 1.3; }
   .lead { max-width: 62ch; color: var(--slate); margin: 20px 0 0; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
@@ -198,7 +198,7 @@
   .sim .tags { align-self: end; padding: 20px 0 24px; }
 
   .others-title { font-size: 27px; margin: 96px 0 0; }
-  .others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+  .others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
   .other { padding-top: 22px; border-top: 2px solid var(--text); }
   .other h3 { font-size: 21px; line-height: 1.2; }
   .other .context { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
@@ -246,7 +246,7 @@
     .stores { background: none; padding-top: 0; }
     .store { background: var(--mist); box-shadow: none; }
     .sims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .focus, .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills { grid-template-columns: 1fr; }
     .skills div:nth-child(2) { border-top: 1px solid var(--rule); }
   }
@@ -297,9 +297,9 @@
     <h1>Oğuzhan Saltık</h1>
     <p class="tagline">Software engineer: Unity games, VR/AR training simulations and full-stack web.</p>
     <p class="lead">
-      Five years of building software across games, XR and the web. Today I build and run live Unity mobile games at Milgame Studio;
-      before that I spent four years making VR/AR training for safety, industrial and defence-industry clients,
-      plus the web app trainers use to review sessions. I like owning a feature end to end, from database and API to gameplay, interface and release.
+      Five years of building software across games, XR and the web. At Milgame Studio I develop and maintain live Unity mobile games.
+      At Simovate I spent four years building VR/AR training for safety, industrial and defence-industry clients,
+      along with the web app trainers use to review sessions. I like owning a feature end to end, from database and API to gameplay, interface and release.
     </p>
     <div class="btns">
       <a class="btn primary" href="Oguzhan_Saltik_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
@@ -324,12 +324,12 @@
         <span class="k">Web</span>
         <h3>Full-stack web</h3>
         <p>Front end to back end: interfaces in React, REST APIs, databases and admin or reporting apps.</p>
-        <ul class="tags"><li>React</li><li>ASP.NET MVC</li><li>Django REST</li><li>SQL</li></ul>
+        <ul class="tags"><li>React</li><li>ASP.NET MVC</li><li>Django</li><li>SQL</li></ul>
       </li>
       <li>
         <span class="k">Engineering</span>
         <h3>Software engineering</h3>
-        <p>Reusable modules and frameworks, client-server multiplayer, editor tooling and performance profiling.</p>
+        <p>Clean, modular C# code, client-server multiplayer, editor tooling and performance profiling.</p>
         <ul class="tags"><li>C# / .NET</li><li>Python</li><li>Netcode</li><li>Git</li></ul>
       </li>
     </ul>
@@ -358,15 +358,16 @@
               <p class="genre">Stealth archery action</p>
             </div>
           </div>
-          <p class="role">Meta layer owner and release manager</p>
-          <p class="intro">I built everything around the levels that keeps players coming back, and took the game from soft launch to release.</p>
+          <p class="role">Game Developer (UI, meta systems &amp; live ops)</p>
+          <p class="intro">I built the meta game around the levels, from UI and progression to monetisation, and I manage its store releases.</p>
           <ul class="points">
-            <li>Menu scene and UI architecture: reusable components, UI animations and UI VFX.</li>
-            <li>World map with quest progression, equipment and upgrades, an IAP store and a Ranking Pass season pass.</li>
-            <li>A quest-authoring tool so level designers tune unlock timing, level counts and required stats without code.</li>
-            <li>Soft launch with Worldwide and US cohorts; the data reshaped level order, unlock pacing and onboarding. Live events run on Remote Config.</li>
+            <li>UI systems: menu scene and screen architecture from reusable uGUI components, popup flow and screen transitions, with UI animations and particle FX in DOTween.</li>
+            <li>Progression systems: world map with quest progression, equipment and upgrades.</li>
+            <li>Monetisation: IAP store, offers and the Ranking Pass season pass.</li>
+            <li>A quest-authoring editor tool so level designers tune unlock timing, level counts and required stats without code.</li>
+            <li>Release management for Android and iOS: builds, tester configurations, QA and store releases; live events on Remote Config.</li>
           </ul>
-          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>C#</li><li>uGUI</li><li>DOTween</li><li>Shader Graph</li><li>ScriptableObjects</li><li>Remote Config</li><li>Unity IAP</li></ul>
+          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>C#</li><li>uGUI</li><li>DOTween</li><li>UI particles</li><li>ScriptableObjects</li><li>Editor tools</li><li>Remote Config</li><li>Unity IAP</li></ul>
         </div>
         <div class="shots"><img src="images/archer-knight-1.jpg" alt="" loading="lazy"><img src="images/archer-knight-2.jpg" alt="" loading="lazy"><img src="images/archer-knight-3.jpg" alt="" loading="lazy"></div>
         <ul class="stores">
@@ -384,14 +385,14 @@
               <p class="genre">Casual FPS</p>
             </div>
           </div>
-          <p class="role">Live ops &amp; monetisation developer</p>
-          <p class="intro">A live shooter with 10M+ downloads. My job is to grow revenue without costing retention.</p>
+          <p class="role">Game Developer (live ops &amp; monetisation)</p>
+          <p class="intro">A live shooter with 10M+ downloads. I ship small features and SDK updates aimed at better retention and ARPU.</p>
           <ul class="points">
-            <li>Designed new ad placements and proved them with A/B tests; ARPU went up.</li>
-            <li>Remote Config experiments such as a double-interstitial flow, measured against retention.</li>
-            <li>Kept SDKs and the Unity version current on a title with a large install base.</li>
+            <li>New features and ad placements, each A/B tested against retention and ARPU.</li>
+            <li>Remote Config experiments such as a double-interstitial flow.</li>
+            <li>SDK, package and Unity version updates on a title with a large install base, monitored with Crashlytics.</li>
           </ul>
-          <ul class="tags" aria-label="Tech used"><li>AppLovin MAX</li><li>AdMob</li><li>AdMost</li><li>Firebase</li><li>Adjust</li><li>Crashlytics</li><li>Profiler</li></ul>
+          <ul class="tags" aria-label="Tech used"><li>AppLovin MAX</li><li>AdMob</li><li>AdMost</li><li>Firebase</li><li>Remote Config</li><li>Adjust</li><li>Crashlytics</li></ul>
         </div>
         <div class="shots"><img src="images/sniper-attack-1.jpg" alt="" loading="lazy"><img src="images/sniper-attack-2.jpg" alt="" loading="lazy"><img src="images/sniper-attack-3.jpg" alt="" loading="lazy"></div>
         <ul class="stores">
@@ -409,18 +410,18 @@
               <p class="genre">Sniper FPS</p>
             </div>
           </div>
-          <p class="role">Live ops &amp; monetisation developer</p>
-          <p class="intro">A sniper game updated 25+ times since 2024. I build the systems players spend on: passes, subscriptions and offers.</p>
+          <p class="role">Game Developer (live ops &amp; monetisation)</p>
+          <p class="intro">A sniper game updated 25+ times since 2024. I add the features players spend on and keep its SDKs current.</p>
           <ul class="points">
-            <li>Subscriptions, the Destiny Pass, and bundle and offer systems.</li>
+            <li>Monetisation systems: subscriptions, the Destiny Pass, and bundle and offer systems in Unity IAP.</li>
             <li>An ad-watch ladder that raises the reward with each consecutive rewarded ad.</li>
-            <li>Remote Config A/B tests weighing interstitial ARPU against retention.</li>
+            <li>Remote Config A/B tests weighing interstitial ARPU against retention, plus regular SDK and package updates.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>Unity IAP subscriptions</li><li>AdMost</li><li>Remote Config</li><li>Adjust</li><li>A/B testing</li></ul>
         </div>
         <div class="shots"><img src="images/sniper-destiny-1.webp" alt="" loading="lazy"><img src="images/sniper-destiny-2.webp" alt="" loading="lazy"><img src="images/sniper-destiny-3.webp" alt="" loading="lazy"></div>
         <ul class="stores">
-            <li><a class="store" href="https://apps.apple.com/tr/app/sniper-destiny-lone-wolf/id6477753862" target="_blank" rel="noopener" aria-label="Sniper Destiny: Lone Wolf on App Store"><span class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><rect x="10" y="18.2" width="4" height="1.3" rx=".65" fill="#16181d"/></svg></span><span class="name"><b>App Store</b><span>iPhone</span></span><span class="nums"><span><b>4.5★</b>785 ratings (TR)</span><span><b>25+</b>updates since 2024</span></span><span class="go" aria-hidden="true"></span></a></li>
+            <li><a class="store" href="https://apps.apple.com/tr/app/sniper-destiny-lone-wolf/id6477753862" target="_blank" rel="noopener" aria-label="Sniper Destiny: Lone Wolf on App Store"><span class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><rect x="10" y="18.2" width="4" height="1.3" rx=".65" fill="#16181d"/></svg></span><span class="name"><b>App Store</b><span>iPhone</span></span><span class="nums"><span><b>4.5★</b>785 ratings (TR)</span><span><b>25+</b>updates</span></span><span class="go" aria-hidden="true"></span></a></li>
             <li><a class="store" href="https://play.google.com/store/apps/details?id=com.sniper.destiny.shooting" target="_blank" rel="noopener" aria-label="Sniper Destiny: Lone Wolf on Google Play"><span class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg></span><span class="name"><b>Google Play</b><span>Android</span></span><span class="nums"><span><b>4.8★</b>rating</span><span><b>5M+</b>downloads</span></span><span class="go" aria-hidden="true"></span></a></li>
         </ul>
       </article>
@@ -434,12 +435,13 @@
               <p class="genre">Colour-sorting puzzle with home-decoration meta</p>
             </div>
           </div>
-          <p class="role">Menu, UI and meta systems developer</p>
-          <p class="intro">A new game I worked on from the first build to its October 2026 launch.</p>
+          <p class="role">Game Developer (UI &amp; meta systems)</p>
+          <p class="intro">A new title I worked on from the first build to its October 2026 launch.</p>
           <ul class="points">
-            <li>Every menu and UI system from zero to launch: shop, profile editing and offer popups.</li>
-            <li>Level-flow popups, onboarding and tutorials, and booster mechanics.</li>
-            <li>Room progression and area unlocks for the decoration meta, with UI animations and VFX.</li>
+            <li>UI systems from zero to launch: menus, shop, profile editing and offer popups, built from reusable uGUI components.</li>
+            <li>Level flow: start and end popups, onboarding and tutorials, and booster mechanics.</li>
+            <li>Meta progression: room decoration with area unlocks.</li>
+            <li>UI animations and FX with DOTween and particle systems.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>URP</li><li>uGUI</li><li>TextMeshPro</li><li>DOTween</li><li>Particle System</li><li>Unity IAP</li></ul>
         </div>
@@ -465,8 +467,9 @@
           <h3>VR Fire Extinguishing &amp; OHS Training</h3>
           <p class="intro">Trainees put out fires in VR while holding a real extinguisher.</p>
           <ul class="points">
-            <li>Led a team of 4 on 5+ fire and occupational health &amp; safety scenarios for a major Turkish defence-industry corporation.</li>
-            <li>The extinguisher streams trigger state and squeeze intensity over Bluetooth Low Energy; a mounted Quest controller tracks the nozzle.</li>
+            <li>Led a team of four on 5+ fire-safety and OHS scenarios for a major Turkish defence-industry corporation.</li>
+            <li>Set the roadmap and technical direction, including which packages to use and how.</li>
+            <li>Synced live BLE data from a real extinguisher (trigger state, squeeze intensity) with the simulation; a mounted Quest controller tracks the nozzle.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>Unity</li><li>BLE</li><li>Meta Quest</li></ul>
         </div>
@@ -478,7 +481,8 @@
           <h3>Overhead (Bridge) Crane Digital Twin</h3>
           <p class="intro">Operators practise driving an overhead crane from a real operator seat.</p>
           <ul class="points">
-            <li>Realistic bridge-crane mechanics and training scenarios on Quest and SteamVR.</li>
+            <li>Crane mechanics and controls built on Unity physics.</li>
+            <li>Operator training scenarios on Meta Quest and SteamVR.</li>
             <li>One of 10+ VR digital-twin scenarios used by 100+ operators.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>Digital twin</li><li>Physics</li><li>SteamVR</li></ul>
@@ -492,7 +496,8 @@
           <p class="intro">Trainees defend a village by physically walking, aiming and firing on a treadmill.</p>
           <ul class="points">
             <li>Integrated the Omni omnidirectional treadmill into Unity as the locomotion device.</li>
-            <li>Real walking on the treadmill maps naturally to in-game movement.</li>
+            <li>Mapped real walking on the treadmill to in-game movement.</li>
+            <li>Built the village-defence scenario with aiming and firing in VR.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>Unity</li><li>Locomotion</li><li>Hardware integration</li></ul>
         </div>
@@ -504,8 +509,9 @@
           <h3>VR Maintenance Training: F-16</h3>
           <p class="intro">Technicians take aircraft parts apart and put them back together in VR.</p>
           <ul class="points">
-            <li>Part disassembly and assembly interactions for aircraft maintenance training.</li>
-            <li>Built for Meta Quest with the XR Interaction Toolkit.</li>
+            <li>Part disassembly and assembly interactions for aircraft maintenance.</li>
+            <li>Built on Simovate's reusable VR maintenance packages.</li>
+            <li>Runs on Meta Quest with the XR Interaction Toolkit.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>Unity</li><li>XR Interaction Toolkit</li><li>Meta Quest</li></ul>
         </div>
@@ -517,10 +523,11 @@
           <h3>VR Assembly Training: B&amp;B Renewable Energy</h3>
           <p class="intro">Trainees work through an assembly procedure one step at a time.</p>
           <ul class="points">
-            <li>Screw removal and fastening, part placement, and procedure-step tracking with step forward/back.</li>
-            <li>Built on my reusable VR maintenance framework.</li>
+            <li>Screw removal and fastening, and part placement interactions.</li>
+            <li>Procedure-step tracking with step forward and back.</li>
+            <li>Built on Simovate's reusable VR maintenance framework and packages.</li>
           </ul>
-          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>Scenario engine</li><li>Reusable modules</li></ul>
+          <ul class="tags" aria-label="Tech used"><li>Unity</li><li>Step tracking</li><li>Maintenance packages</li></ul>
         </div>
       </article>
 
@@ -530,8 +537,9 @@
           <h3>Simovia: Multiplayer Trivia Training Game</h3>
           <p class="intro">Staff training turned into a multiplayer quiz, with questions written by trainers.</p>
           <ul class="points">
-            <li>Multiplayer mobile trivia game in Unity, built end to end, solo.</li>
-            <li>Web admin panel where trainers create questions that are served in-game.</li>
+            <li>Multiplayer trivia game for mobile, built in Unity.</li>
+            <li>Web admin panel where trainers write the questions served in-game.</li>
+            <li>Built end to end on my own: game client, multiplayer and the web panel.</li>
           </ul>
           <ul class="tags" aria-label="Tech used"><li>Unity</li><li>Multiplayer</li><li>Web admin</li></ul>
         </div>
@@ -543,13 +551,14 @@
     <div class="others">
 
       <article class="other">
-        <h3>Reusable VR Framework &amp; Reporting Platform</h3>
-        <p class="context">Foundation for new simulation projects</p>
+        <h3>VR Training Reporting Platform</h3>
+        <p class="context">Simovate · web app behind the VR simulations</p>
         <ul class="points">
-          <li>Reusable Unity VR modules: interaction, maintenance (screwing, part placement) and a scenario engine that guides trainees step by step.</li>
-          <li>ASP.NET MVC dashboard (code-first Entity Framework): session results and recordings flow to trainers to assess performance and track progress.</li>
+          <li>ASP.NET MVC web app where trainers review VR training sessions.</li>
+          <li>Session results and recordings flow from the simulations to trainers to assess performance and track progress.</li>
+          <li>Code-first Entity Framework schema.</li>
         </ul>
-        <ul class="tags"><li>OpenXR</li><li>Meta XR SDK</li><li>Hand tracking</li><li>ASP.NET MVC</li><li>Entity Framework</li></ul>
+        <ul class="tags"><li>ASP.NET MVC</li><li>C#</li><li>Entity Framework</li><li>SQL</li></ul>
       </article>
 
       <article class="other">
@@ -561,6 +570,17 @@
           <li>Network-consistent gameplay, a modular SDK abstraction layer and XML-based remote configuration.</li>
         </ul>
         <ul class="tags"><li>Netcode for GameObjects</li><li>Client-server</li><li>C#</li></ul>
+      </article>
+
+      <article class="other">
+        <h3>Water Quality Prediction &amp; Monitoring System</h3>
+        <p class="context">Senior project, Çankaya University, 2020–21 · team of four · <a href="https://github.com/CankayaUniversity/ceng-407-408-2020-2021-Monitoring-System-of-Water-Quality-and-Efficiency-of-Wastewater-Treatment" target="_blank" rel="noopener">GitHub</a></p>
+        <ul class="points">
+          <li>Web system designed for the Ministry of Environment and Urban Planning: operators enter water-sample readings, decision makers explore them as charts.</li>
+          <li>Django and PostgreSQL back end, React front end with Chart.js, and a Python pipeline importing legacy Access and Excel data.</li>
+          <li>Machine-learning prediction of future water-quality values, delivered as a Docker image.</li>
+        </ul>
+        <ul class="tags"><li>Django</li><li>PostgreSQL</li><li>React</li><li>Python</li><li>TensorFlow</li><li>Docker</li></ul>
       </article>
 
     </div>
@@ -592,7 +612,7 @@
           <ul>
             <li>VR/AR training apps in Unity for safety, industrial and defence-industry clients.</li>
             <li>10+ VR digital-twin scenarios, including crane operation, used by 100+ operators on Quest and SteamVR.</li>
-            <li>Reusable VR modules and interaction frameworks that sped up new simulation projects.</li>
+            <li>Built VR maintenance scenarios on Simovate's reusable framework and packages (interaction, screwing, part placement, step tracking).</li>
             <li>Owned the ASP.NET MVC reporting app that trainers use to review sessions.</li>
           </ul>
         </div>
