@@ -95,6 +95,14 @@
     font-size: 40px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
   .star { font-size: 12px; font-weight: 700; color: #04121c; background: var(--accent); padding: 2px 8px;
     border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+  dialog.video { width: min(960px, 94vw); padding: 0; border: 1px solid var(--line); border-radius: 14px;
+    background: #000; color: var(--text); overflow: visible; }
+  dialog.video::backdrop { background: rgba(5,7,10,.85); backdrop-filter: blur(4px); }
+  dialog.video .frame { aspect-ratio: 16/9; }
+  dialog.video iframe { width: 100%; height: 100%; border: 0; display: block; border-radius: 14px; }
+  dialog.video .close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
+  dialog.video .yt { position: absolute; bottom: -34px; left: 0; font-size: 14px; }
   .timeline .item { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
   .timeline .item:last-child { border-bottom: 0; }
   .timeline .when { color: var(--muted); font-size: 14px; }
@@ -440,7 +448,33 @@
   </div>
 </footer>
 
+<dialog class="video" id="video" aria-label="Project video">
+  <button class="close" type="button" aria-label="Close video">×</button>
+  <div class="frame"><iframe title="Project video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <a class="yt" target="_blank" rel="noopener">Watch on YouTube →</a>
+</dialog>
+
 <script>
+  // Play project videos in an in-page dialog; links still work without JavaScript.
+  (function () {
+    var dlg = document.getElementById('video');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var frame = dlg.querySelector('iframe'), yt = dlg.querySelector('.yt');
+    document.querySelectorAll('a.thumb').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        var id = new URL(a.href).searchParams.get('v');
+        if (!id || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        yt.href = a.href;
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('.close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { frame.src = 'about:blank'; });
+  })();
+
   // Highlight the nav link for the section currently in view.
   (function () {
     var links = document.querySelectorAll('nav a.l');
