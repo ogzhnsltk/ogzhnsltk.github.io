@@ -72,8 +72,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
   .grid.two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
   @media (max-width: 420px) { .grid.two { grid-template-columns: 1fr; } }
-  h3.group { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
-    margin: 40px 0 16px; font-weight: 600; }
+  h3.group { font-size: 20px; margin: 44px 0 16px; }
   .compact .card { background: rgba(22,27,34,.5); }
   .compact .card h3 { font-size: 18px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
@@ -126,6 +125,8 @@
   .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   .skills b { display: block; margin-bottom: 6px; }
   .skills p { margin: 0; color: var(--muted); font-size: 15px; }
+  .skills .tags { padding-top: 2px; }
+  .skills b { margin-bottom: 10px; }
   footer { padding: 48px 0 64px; border-top: 1px solid var(--line); }
   footer p { color: var(--muted); }
   @media (max-width: 640px) {
@@ -156,7 +157,7 @@
 
 <header id="top">
   <div class="wrap">
-    <p class="status"><span class="dot" aria-hidden="true"></span>Open to Unity roles · relocating to Scotland</p>
+    <p class="status"><span class="dot" aria-hidden="true"></span>Open to Unity roles, relocating to Scotland</p>
     <h1>Oğuzhan Saltik</h1>
     <p class="tagline">Software Engineer · Unity · Mobile Games · VR/XR · Web</p>
     <p class="lead">
@@ -445,12 +446,12 @@
   <div class="wrap">
     <h2>Skills</h2>
     <div class="skills">
-      <div><b>Game development</b><p>Unity 2D/3D, URP, gameplay and UI systems, ScriptableObjects, Addressables, editor tools, DOTween, Shader Graph</p></div>
-      <div><b>Architecture</b><p>Zenject/VContainer (DI), event bus, MVC/MVP, state machines, async/await</p></div>
-      <div><b>Live ops &amp; analytics</b><p>Unity IAP (incl. subscriptions), AppLovin MAX, AdMob, AdMost, Firebase, Adjust, A/B testing, LTV/ARPDAU, retention</p></div>
-      <div><b>XR &amp; simulation</b><p>OpenXR, XR Interaction Toolkit, Meta XR SDK, hand tracking, Meta Quest, SteamVR, digital twins</p></div>
-      <div><b>Web</b><p>React, JavaScript, HTML/CSS, ASP.NET MVC, Entity Framework, Django (DRF), REST, JWT</p></div>
-      <div><b>Languages &amp; tools</b><p>C#, C/C++, Python, Java, SQL · Git, Docker, Unity Profiler, Memory Profiler, Frame Debugger</p></div>
+      <div><b>Game development</b><p class="tags"><span class="tag">Unity 2D/3D</span><span class="tag">URP</span><span class="tag">Gameplay and UI systems</span><span class="tag">ScriptableObjects</span><span class="tag">Addressables</span><span class="tag">Editor tools</span><span class="tag">DOTween</span><span class="tag">Shader Graph</span></p></div>
+      <div><b>Architecture</b><p class="tags"><span class="tag">Zenject/VContainer (DI)</span><span class="tag">Event bus</span><span class="tag">MVC/MVP</span><span class="tag">State machines</span><span class="tag">async/await</span></p></div>
+      <div><b>Live ops &amp; analytics</b><p class="tags"><span class="tag">Unity IAP (incl. subscriptions)</span><span class="tag">AppLovin MAX</span><span class="tag">AdMob</span><span class="tag">AdMost</span><span class="tag">Firebase</span><span class="tag">Adjust</span><span class="tag">A/B testing</span><span class="tag">LTV/ARPDAU</span><span class="tag">Retention</span></p></div>
+      <div><b>XR &amp; simulation</b><p class="tags"><span class="tag">OpenXR</span><span class="tag">XR Interaction Toolkit</span><span class="tag">Meta XR SDK</span><span class="tag">Hand tracking</span><span class="tag">Meta Quest</span><span class="tag">SteamVR</span><span class="tag">Digital twins</span></p></div>
+      <div><b>Web</b><p class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">ASP.NET MVC</span><span class="tag">Entity Framework</span><span class="tag">Django (DRF)</span><span class="tag">REST</span><span class="tag">JWT</span></p></div>
+      <div><b>Languages &amp; tools</b><p class="tags"><span class="tag">C#</span><span class="tag">C/C++</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Unity Profiler</span><span class="tag">Memory Profiler</span><span class="tag">Frame Debugger</span></p></div>
     </div>
   </div>
 </section>
