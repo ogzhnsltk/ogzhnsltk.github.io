@@ -62,7 +62,7 @@
   .btn:hover { text-decoration: none; border-color: #c9ccd3; background: #fafafb; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn.primary:hover { background: #2333a0; border-color: #2333a0; }
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 64px 0 0; padding: 0; }
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 64px 0 0; padding: 0; }
   .stats div { border-left: 2px solid var(--ink); padding-left: 16px; }
   .stats dd { margin: 0; font-size: clamp(34px, 4vw, 44px); font-weight: 650; font-stretch: var(--narrow); line-height: 1; letter-spacing: -0.02em; }
   .stats dt { margin-top: 8px; font-size: 15px; color: var(--slate); line-height: 1.4; }
@@ -239,6 +239,15 @@
     border: 0; background: #fff; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
   dialog.video .yt { position: absolute; bottom: -36px; left: 0; font-size: 15px; color: #fff; }
 
+  .protos-title { font-size: 27px; margin: 96px 0 0; }
+  .protos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .protos a { display: flex; flex-direction: column; height: 100%; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); color: inherit; text-decoration: none; }
+  .protos a:hover { border-color: var(--ink); }
+  .protos b { font-size: 18px; line-height: 1.2; }
+  .protos .g { margin-top: 4px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .protos p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--slate); }
+  .protos .gp { margin-top: auto; padding-top: 12px; font-size: 13.5px; font-weight: 600; }
+
   /* Responsive */
   @media (max-width: 960px) {
     .game { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "shots" "main" "stores"; }
@@ -246,7 +255,7 @@
     .stores { background: none; padding-top: 0; }
     .store { background: var(--mist); box-shadow: none; }
     .sims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .focus, .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .focus, .others, .protos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills { grid-template-columns: 1fr; }
     .skills div:nth-child(2) { border-top: 1px solid var(--rule); }
   }
@@ -260,7 +269,7 @@
     .page-header { padding: 56px 0 56px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 48px; }
     .page-section { padding: 72px 0; }
-    .sims, .others, .focus { grid-template-columns: 1fr; }
+    .sims, .others, .focus, .protos { grid-template-columns: 1fr; }
     .focus { margin-top: 40px; }
     .sim { --pad: 20px; }
     .job { grid-template-columns: 1fr; gap: 6px; }
@@ -284,6 +293,7 @@
     <a class="brand" href="#top">Oğuzhan Saltık</a>
     <a class="l" href="#top">About</a>
     <a class="l" href="#mobile">Mobile games</a>
+    <a class="l" href="#prototypes">Prototypes</a>
     <a class="l" href="#xr">VR/XR</a>
     <a class="l" href="#experience">Experience</a>
     <a class="l" href="#skills">Toolbox</a>
@@ -295,9 +305,10 @@
   <div class="wrap">
     <p class="status"><span class="dot" aria-hidden="true"></span>Open to new opportunities</p>
     <h1>Oğuzhan Saltık</h1>
-    <p class="tagline">Software engineer: Unity games, VR/AR training simulations and full-stack web.</p>
+    <p class="tagline">Unity game developer across the whole cycle, from idea and prototype to launch and live ops. Also VR/AR simulation and full-stack web.</p>
     <p class="lead">
-      Five years of building software across games, XR and the web. At Milgame Studio I develop and maintain live Unity mobile games.
+      Five years of building software across games, XR and the web. At Milgame Studio I've contributed 25 puzzle game ideas, prototyped each one through weekly CPI and retention tests and shipped 20,
+      while building gameplay, UI, animation, shaders, tools and live ops on titles with 100M+ combined downloads.
       At Simovate I spent four years building VR/AR training for safety, industrial and defence-industry clients,
       along with the web app trainers use to review sessions. I like owning a feature end to end, from database and API to gameplay, interface and release.
     </p>
@@ -311,8 +322,8 @@
       <li>
         <span class="k">Games</span>
         <h3>Unity game development</h3>
-        <p>Mobile games for Android and iOS: gameplay, UI, progression, monetisation and live ops through to store release.</p>
-        <ul class="tags"><li>Unity</li><li>C#</li><li>Android &amp; iOS</li><li>Live ops</li></ul>
+        <p>Every stage of a game: ideas and weekly prototypes, game design and economies, mechanics, UI, animation, shaders, optimisation, release and live ops.</p>
+        <ul class="tags"><li>Unity</li><li>C#</li><li>Prototyping</li><li>Gameplay</li><li>Live ops</li></ul>
       </li>
       <li>
         <span class="k">XR</span>
@@ -335,6 +346,7 @@
     </ul>
     <dl class="stats">
       <div><dt>professional experience</dt><dd>5 years</dd></div>
+      <div><dt>puzzle game ideas prototyped, 20 shipped</dt><dd>25</dd></div>
       <div><dt>combined downloads across live mobile titles</dt><dd>100M+</dd></div>
       <div><dt>VR digital-twin scenarios</dt><dd>10+</dd></div>
       <div><dt>operators trained on my VR scenarios</dt><dd>100+</dd></div>
@@ -452,6 +464,19 @@
       </article>
 
     </div>
+
+    <h3 class="protos-title" id="prototypes">Puzzle prototypes</h3>
+    <p class="sub">At Milgame Studio I've contributed 25 puzzle game ideas, coming up with or developing the concept, then prototyping each one in weekly cycles and releasing it for CPI and retention tests. 20 have shipped. A selection on Google Play, released under several publisher accounts:</p>
+    <ul class="protos">
+      <li><a href="https://play.google.com/store/apps/details?id=com.milgame.screwmaze" target="_blank" rel="noopener"><b>ScrewMaze</b><span class="g">Puzzle</span><p>Unscrew, match and solve colourful 3D bolt puzzles.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.milgame.relicrushout" target="_blank" rel="noopener"><b>Relic Rushout</b><span class="g">Puzzle</span><p>Plot a hero's route with arrow tiles, avoiding traps and collecting treasure to unlock the exit.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.MilGame.PicMatch" target="_blank" rel="noopener"><b>PicMatch</b><span class="g">Word puzzle</span><p>Match pictures with words, fill the blanks and complete the levels.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.MilGame.PicMatch&amp;listing=hexasort" target="_blank" rel="noopener"><b>Hexa Sort</b><span class="g">Puzzle</span><p>Hexagon sorting puzzle, released as a separate store listing.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.triple.merge.town" target="_blank" rel="noopener"><b>Merge &amp; Grow</b><span class="g">Merge puzzle</span><p>Merge three blocks to grow them and reach the target level.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.order.rush.frenzy" target="_blank" rel="noopener"><b>Conveyor Merge</b><span class="g">Merge puzzle</span><p>Merge suitcases on a conveyor belt in sets of three and deliver what each traveller asks for.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.hex.connect.puzzle" target="_blank" rel="noopener"><b>Connect Lines</b><span class="g">Hex puzzle</span><p>Swap hexagon tiles to link matching coloured paths from start to finish.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.color.pixel.blast" target="_blank" rel="noopener"><b>Pixel Warriors</b><span class="g">Strategy puzzle</span><p>Protect your base by placing turrets wisely.</p><span class="gp">Google Play →</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -597,10 +622,10 @@
           <h3>Game Developer, Unity</h3>
           <p class="org">Milgame Studio</p>
           <ul>
-            <li>Gameplay, UI and progression systems in C# for casual Unity 2D/3D mobile games.</li>
-            <li>I own monetisation and live ops: in-game economies, IAP, AppLovin MAX and AdMob ads, live events and offers.</li>
-            <li>Firebase and Adjust analytics and A/B testing across titles with 100M+ combined downloads.</li>
-            <li>CPU, memory and frame-time optimisation; builds, QA and store releases on Android and iOS.</li>
+            <li>Contributed 25 puzzle game ideas and prototyped them in weekly CPI and retention test cycles; 20 have shipped.</li>
+            <li>Game design documents, economies and difficulty curves; gameplay, UI and puzzle mechanics, level generators, solvers and level design tools.</li>
+            <li>SDK integration, IAP, wallet systems, live events and A/B testing (Firebase, Adjust, AdMost) across titles with 100M+ combined downloads.</li>
+            <li>Optimisation for low-end Android; builds, CI/CD, QA and store releases on Android and iOS.</li>
           </ul>
         </div>
       </div>
@@ -640,11 +665,15 @@
   <div class="wrap">
     <h2>Toolbox</h2>
     <dl class="skills">
-      <div><dt>Games</dt><dd><ul class="tags"><li>Unity</li><li>C#</li><li>URP</li><li>uGUI</li><li>ScriptableObjects</li><li>Addressables</li><li>DOTween</li><li>Shader Graph</li><li>Editor tools</li><li>Zenject / VContainer</li><li>Unity Profiler</li></ul></dd></div>
+      <div><dt>Game design</dt><dd><ul class="tags"><li>Ideation</li><li>Rapid prototyping</li><li>CPI &amp; retention tests</li><li>GDDs</li><li>Economy design</li><li>Difficulty curves</li></ul></dd></div>
+      <div><dt>Gameplay</dt><dd><ul class="tags"><li>Unity</li><li>C#</li><li>Gameplay &amp; UI mechanics</li><li>Physics</li><li>AI: state machines, NavMesh</li><li>Cinemachine &amp; cameras</li><li>Input System: touch, keyboard, mouse, controller</li><li>Procedural generation</li><li>Puzzle solvers &amp; level generators</li><li>Zenject</li><li>ScriptableObjects</li><li>uGUI</li></ul></dd></div>
+      <div><dt>Graphics &amp; animation</dt><dd><ul class="tags"><li>URP</li><li>Built-in RP</li><li>Shaders</li><li>Compute shaders</li><li>VFX Graph</li><li>Animator</li><li>IK</li><li>Procedural animation</li><li>Animation Rigging</li><li>2D animation</li><li>DOTween</li></ul></dd></div>
+      <div><dt>Tools &amp; quality</dt><dd><ul class="tags"><li>Level design tools</li><li>Editor tools</li><li>Edit &amp; play mode tests</li><li>CPU/GPU/memory profiling</li><li>CI/CD (GitHub)</li><li>Native plugins</li><li>Localisation</li><li>Accessibility</li><li>Claude Code</li></ul></dd></div>
+      <div><dt>Platforms</dt><dd><ul class="tags"><li>Android</li><li>iOS</li><li>PC</li><li>Unreal Engine (some)</li><li>Godot (some)</li></ul></dd></div>
       <div><dt>Live ops</dt><dd><ul class="tags"><li>Unity IAP</li><li>AppLovin MAX</li><li>AdMob</li><li>AdMost</li><li>Firebase</li><li>Remote Config</li><li>Adjust</li><li>A/B testing</li></ul></dd></div>
       <div><dt>XR</dt><dd><ul class="tags"><li>OpenXR</li><li>XR Interaction Toolkit</li><li>Meta XR SDK</li><li>Hand tracking</li><li>Meta Quest</li><li>SteamVR</li><li>Digital twins</li></ul></dd></div>
       <div><dt>Web</dt><dd><ul class="tags"><li>React</li><li>JavaScript</li><li>HTML/CSS</li><li>ASP.NET MVC</li><li>Entity Framework</li><li>Django (DRF)</li><li>REST</li><li>JWT</li></ul></dd></div>
-      <div><dt>Networking &amp; data</dt><dd><ul class="tags"><li>Netcode for GameObjects</li><li>Client-server sync</li><li>SQL</li><li>Code-first schemas</li><li>PHP</li><li>Docker</li></ul></dd></div>
+      <div><dt>Networking &amp; data</dt><dd><ul class="tags"><li>Netcode for GameObjects</li><li>Mirror</li><li>Client-server sync</li><li>SQL</li><li>Code-first schemas</li><li>PHP</li><li>Docker</li></ul></dd></div>
       <div><dt>Languages</dt><dd><ul class="tags"><li>C#</li><li>C/C++</li><li>Python</li><li>Java</li><li>SQL</li><li>Git</li></ul></dd></div>
     </dl>
   </div>
