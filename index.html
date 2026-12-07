@@ -241,12 +241,11 @@
 
   .protos-title { font-size: 27px; margin: 96px 0 0; }
   .protos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
-  .protos a { display: flex; flex-direction: column; height: 100%; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); color: inherit; text-decoration: none; }
+  .protos a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); color: inherit; text-decoration: none; }
   .protos a:hover { border-color: var(--ink); }
-  .protos b { font-size: 18px; line-height: 1.2; }
-  .protos .g { margin-top: 4px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-  .protos p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--slate); }
-  .protos .gp { margin-top: auto; padding-top: 12px; font-size: 13.5px; font-weight: 600; }
+  .protos img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+  .protos b { margin-top: 14px; font-size: 18px; line-height: 1.2; }
+  .protos .gp { margin-top: auto; padding-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
 
   /* Responsive */
   @media (max-width: 960px) {
@@ -468,14 +467,14 @@
     <h3 class="protos-title" id="prototypes">Puzzle prototypes</h3>
     <p class="sub">At Milgame Studio I've contributed 25 puzzle game ideas, coming up with or developing the concept, then prototyping each one in weekly cycles and releasing it for CPI and retention tests. 20 have shipped. A selection on Google Play, released under several publisher accounts:</p>
     <ul class="protos">
-      <li><a href="https://play.google.com/store/apps/details?id=com.milgame.screwmaze" target="_blank" rel="noopener"><b>ScrewMaze</b><span class="g">Puzzle</span><p>Unscrew, match and solve colourful 3D bolt puzzles.</p><span class="gp">Google Play →</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.milgame.relicrushout" target="_blank" rel="noopener"><b>Relic Rushout</b><span class="g">Puzzle</span><p>Plot a hero's route with arrow tiles, avoiding traps and collecting treasure to unlock the exit.</p><span class="gp">Google Play →</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.MilGame.PicMatch" target="_blank" rel="noopener"><b>PicMatch</b><span class="g">Word puzzle</span><p>Match pictures with words, fill the blanks and complete the levels.</p><span class="gp">Google Play →</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.MilGame.PicMatch&amp;listing=hexasort" target="_blank" rel="noopener"><b>Hexa Sort</b><span class="g">Puzzle</span><p>Hexagon sorting puzzle, released as a separate store listing.</p><span class="gp">Google Play →</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.triple.merge.town" target="_blank" rel="noopener"><b>Merge &amp; Grow</b><span class="g">Merge puzzle</span><p>Merge three blocks to grow them and reach the target level.</p><span class="gp">Google Play →</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.order.rush.frenzy" target="_blank" rel="noopener"><b>Conveyor Merge</b><span class="g">Merge puzzle</span><p>Merge suitcases on a conveyor belt in sets of three and deliver what each traveller asks for.</p><span class="gp">Google Play →</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.hex.connect.puzzle" target="_blank" rel="noopener"><b>Connect Lines</b><span class="g">Hex puzzle</span><p>Swap hexagon tiles to link matching coloured paths from start to finish.</p><span class="gp">Google Play →</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.color.pixel.blast" target="_blank" rel="noopener"><b>Pixel Warriors</b><span class="g">Strategy puzzle</span><p>Protect your base by placing turrets wisely.</p><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.milgame.screwmaze" target="_blank" rel="noopener" aria-label="ScrewMaze on Google Play"><img src="https://play-lh.googleusercontent.com/0PEZ0cMclRUfLdltsIr4IUbfN9i-qN4OJ4QBkL1uNvgbQk3DgdDKiAwA6PRgBHAtcGUt4LRbv7ylk1iZMVM5Cg=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>ScrewMaze</b><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.milgame.relicrushout" target="_blank" rel="noopener" aria-label="Relic Rushout on Google Play"><img src="https://play-lh.googleusercontent.com/IBlyZzs_tZWhKuRyn5wHDs9akLxx-INBHEL2hsqChY23E4MHDCsBz6476Wooe0AJLQLwGTk_j1WQ6SN9VbYuDg=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>Relic Rushout</b><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.MilGame.PicMatch" target="_blank" rel="noopener" aria-label="PicMatch on Google Play"><img src="https://play-lh.googleusercontent.com/1X1NFKkMGcYzyZDoVe9JMVP_-SVq4crMhPSO0NY-UDmSfYVj7MM44GmD1vDx1NBdotB8bmQb8fsBe48C8PmsF4I=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>PicMatch</b><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.MilGame.PicMatch&amp;listing=hexasort" target="_blank" rel="noopener" aria-label="Hexa Sort on Google Play"><img src="https://play-lh.googleusercontent.com/yPCOAOK6cgiFJvxlrE6QeuLfQcUiM5SfASCrpjtMxB6kf8TcddanpXTsif5LcD_BuwFkVRQTvlPGraVk2arDN70=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>Hexa Sort</b><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.triple.merge.town" target="_blank" rel="noopener" aria-label="Merge &amp; Grow on Google Play"><img src="https://play-lh.googleusercontent.com/5bq4k5VaG1HAILQU7JiHf7yoJABYyW0UY5w-q2xZ5VgYyHfUWsrBmwPt1YIAfv62S48Ddlb0UngM59OOp0lX1og=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>Merge &amp; Grow</b><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.order.rush.frenzy" target="_blank" rel="noopener" aria-label="Conveyor Merge on Google Play"><img src="https://play-lh.googleusercontent.com/0vK4mBAx_d_6cGp9LCeIDRD8Ikr57jYvfmhSP31jhDYRK_njTeomo2MUq8gqLOZk2n2epkqPn6iTAT12ETg9=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>Conveyor Merge</b><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.hex.connect.puzzle" target="_blank" rel="noopener" aria-label="Connect Lines on Google Play"><img src="https://play-lh.googleusercontent.com/UF67dBHkJZmypVYxP9ahFTi6Wzg8UZBYmGn6_Q3gzs5Mk4UE8ZCuH9b80Rgulyp7Z92nYcjmdtvkaErvV3-wLQ=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>Connect Lines</b><span class="gp">Google Play →</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.color.pixel.blast" target="_blank" rel="noopener" aria-label="Pixel Warriors on Google Play"><img src="https://play-lh.googleusercontent.com/Iu9PVI2jC9kdrYB4v1efpf_Cjr8JOroyIXIyk09X-msgu6kzcu31hxMPuhqwmOuSc4NmiVR-n58h8V95oHantQ=w240-h480" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"><b>Pixel Warriors</b><span class="gp">Google Play →</span></a></li>
     </ul>
   </div>
 </section>
