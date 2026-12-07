@@ -240,11 +240,11 @@
   dialog.video .yt { position: absolute; bottom: -36px; left: 0; font-size: 15px; color: #fff; }
 
   .protos-title { font-size: 27px; margin: 96px 0 0; }
-  .protos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
-  .protos a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); color: inherit; text-decoration: none; }
+  .protos { display: grid; grid-template-columns: repeat(4, minmax(0, 200px)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .protos a { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; padding: 22px 14px 18px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); color: inherit; text-decoration: none; }
   .protos a:hover { border-color: var(--ink); }
-  .protos img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
-  .protos b { margin-top: 14px; font-size: 18px; line-height: 1.2; }
+  .protos img { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; }
+  .protos b { margin-top: 14px; font-size: 17px; line-height: 1.25; }
   .protos .gp { margin-top: auto; padding-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
 
   /* Responsive */
@@ -254,7 +254,7 @@
     .stores { background: none; padding-top: 0; }
     .store { background: var(--mist); box-shadow: none; }
     .sims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .focus, .others, .protos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .focus, .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills { grid-template-columns: 1fr; }
     .skills div:nth-child(2) { border-top: 1px solid var(--rule); }
   }
@@ -268,7 +268,9 @@
     .page-header { padding: 56px 0 56px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 48px; }
     .page-section { padding: 72px 0; }
-    .sims, .others, .focus, .protos { grid-template-columns: 1fr; }
+    .sims, .others, .focus { grid-template-columns: 1fr; }
+    .protos { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .protos img { width: 80px; height: 80px; border-radius: 18px; }
     .focus { margin-top: 40px; }
     .sim { --pad: 20px; }
     .job { grid-template-columns: 1fr; gap: 6px; }
